@@ -19,7 +19,6 @@ export default function Navbar() {
     <>
       {/* Mobile Header */}
       <header className="fixed left-0 top-0 z-50 flex h-16 w-full items-center justify-between border-b border-border bg-sidebar px-5 md:hidden">
-        {/* Profile / Logo */}
         <Link to="/" className="flex items-center gap-3">
           <img
             src={mypic}
@@ -45,9 +44,9 @@ export default function Navbar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col justify-between border-r border-border bg-sidebar p-5 transition-transform duration-300
+        className={`fixed left-0 top-16 z-40 flex h-[calc(100dvh-4rem)] w-64 flex-col justify-start overflow-hidden border-r border-border bg-sidebar px-5 py-4 transition-transform duration-300
         ${menuopen ? "translate-x-0" : "-translate-x-full"}
-        md:translate-x-0`}
+        md:top-0 md:h-screen md:translate-x-0`}
       >
         {/* Profile / Logo and Navigation */}
         <div>
@@ -67,7 +66,7 @@ export default function Navbar() {
           </Link>
 
           {/* Navigation */}
-          <nav className="mt-12 flex flex-col gap-3 px-2">
+          <nav className="mt-7 flex flex-col gap-2 px-2">
             {navLinks.map((item) => {
               const isActive = location.pathname === item.path;
 
@@ -97,24 +96,24 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Video and Social Links */}
-        <div className="border-t border-border pt-5">
-          <div className="mb-5 hidden overflow-hidden rounded-xl border border-border shadow-lg min-[481px]:block">
+        {/* Video and Social Links - Directly Below Navigation */}
+        <div className="mt-3 border-t border-border pt-3">
+          <div className="mb-3 hidden overflow-hidden rounded-xl border border-border shadow-lg min-[481px]:block">
             <video
               src={portVideo}
               autoPlay
               muted
               loop
               playsInline
-              className="h-32 w-full object-cover"
+              className="h-20 w-full object-cover md:h-28"
             />
           </div>
 
-          <p className="mb-4 font-inter text-sm font-semibold tracking-wide text-dark">
+          <p className="mb-2 font-inter text-sm font-semibold tracking-wide text-dark">
             Follow Me
           </p>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
             <a
               href="https://www.facebook.com/profile.php?id=61591192395276"
               target="_blank"
