@@ -1,3 +1,15 @@
+import { Link } from "react-router";
+import { EMAIL } from "../../seo/site.js";
+
+const footerLinks = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Projects", path: "/projects" },
+  { name: "Contact", path: "/contact" },
+];
+
+const currentYear = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="relative w-full overflow-hidden border-t border-border bg-canvas px-6 py-8 md:px-10">
@@ -11,23 +23,38 @@ export default function Footer() {
       <div className="relative mx-auto max-w-6xl">
         {/* Footer Brand */}
         <div className="mb-7 text-center">
-          <h2 className="font-agrave text-xl font-bold tracking-wide text-dark">
+          <p className="font-agrave text-xl font-bold tracking-wide text-dark">
             Yaser <span className="text-brown">MORTAZA</span>
-          </h2>
+          </p>
 
           <p className="mt-2 font-inter text-xs tracking-wide text-slate">
             Front-End Developer | Building Digital Experiences
           </p>
         </div>
 
+        {/* Footer Navigation */}
+        <nav aria-label="Footer" className="mb-7">
+          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+            {footerLinks.map((link) => (
+              <li key={link.path}>
+                <Link
+                  to={link.path}
+                  className="font-inter text-sm font-medium text-slate transition-colors duration-300 hover:text-brown"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         {/* Contact & Social Links */}
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
           {/* Email */}
           <a
-            href="mailto:yasermurtaza1383@gmail.com"
+            href={`mailto:${EMAIL}`}
             className="group flex items-center gap-2 font-inter text-sm text-slate transition-all duration-300 hover:-translate-y-1 hover:text-brown"
-          >
-            <i className="fa-solid fa-envelope text-lg text-brown/80 transition-colors duration-300 group-hover:text-dark" />
+          >            <i className="fa-solid fa-envelope text-lg text-brown/80 transition-colors duration-300 group-hover:text-dark" />
             Email
           </a>
 
@@ -72,7 +99,7 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row">
           {/* Copyright */}
           <p className="font-inter text-xs text-slate">
-            © {new Date().getFullYear()}{" "}
+            © {currentYear}{" "}
             <span className="font-semibold text-brown">Yaser MORTAZA</span>. All
             Rights Reserved.
           </p>

@@ -27,7 +27,7 @@ export default function Hero() {
           {/* Buttons */}
           <div className="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start">
             <Link
-              to="/project"
+              to="/projects"
               className="rounded-lg bg-brown px-7 py-3 font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-dark"
             >
               Explore My Work

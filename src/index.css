@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
-
 @import "tailwindcss";
 
 @theme {
@@ -15,7 +13,7 @@
 
   /* Secondary Colors */
   --color-surface: #f5f2f0;
-  --color-slate: #655c56;
+  --color-slate: #5a514b;
   --color-border: #d2ccc6;
 }
 

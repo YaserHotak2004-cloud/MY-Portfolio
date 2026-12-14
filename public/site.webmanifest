@@ -1,0 +1,28 @@
+{
+  "name": "Yaser Mortaza — Front-End Developer",
+  "short_name": "Yaser Mortaza",
+  "description": "Portfolio of Yaser Mortaza, a front-end developer in Kabul, Afghanistan, building modern websites with React.js, JavaScript, and Tailwind CSS.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e5e2df",
+  "theme_color": "#e5e2df",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 import { Link } from "react-router";
+import Seo from "../Seo/Seo.jsx";
 
 export default function Home() {
   return (
     <section className="relative flex min-h-screen w-full items-center overflow-hidden bg-canvas px-6 py-20 text-dark md:px-10 lg:px-16">
+      <Seo page="home" />
+
       {/* Background Decorations */}
       <div className="pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-white/50 blur-[130px]" />
 
@@ -35,10 +38,11 @@ export default function Home() {
 
           {/* Description */}
           <p className="mt-6 max-w-2xl font-inter text-sm leading-8 text-slate sm:text-base">
-            I create modern, responsive, and user-friendly websites with a focus
-            on clean code, thoughtful design, and meaningful digital
-            experiences. I turn creative ideas into functional web solutions
-            using modern technologies.
+            I&apos;m a front-end developer based in Kabul, Afghanistan. I create
+            modern, responsive, and user-friendly websites with a focus on clean
+            code, thoughtful design, and meaningful digital experiences. I turn
+            creative ideas into functional web solutions using modern
+            technologies.
           </p>
 
           {/* Technologies */}
@@ -58,7 +62,7 @@ export default function Home() {
           {/* Action Buttons */}
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
-              to="/project"
+              to="/projects"
               className="inline-flex items-center gap-3 rounded-lg bg-brown px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-dark"
             >
               Explore My Work

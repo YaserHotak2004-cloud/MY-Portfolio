@@ -1,19 +1,25 @@
 import { Link, useLocation } from "react-router";
-import mypic from "../Assets/mypic.webp";
+import { useEffect, useState } from "react";
+import mypic from "../Assets/profile.webp";
 import portVideo from "../Assets/c24dcfc9f7c5d0463893f71a972aab76.mp4";
-import { useState } from "react";
+
+const navLinks = [
+  { name: "Home", path: "/", icon: "fa-house" },
+  { name: "About", path: "/about", icon: "fa-user" },
+  { name: "Projects", path: "/projects", icon: "fa-folder-open" },
+  { name: "Contact", path: "/contact", icon: "fa-envelope" },
+];
 
 export default function Navbar() {
   const location = useLocation();
-
-  const navLinks = [
-    { name: "Home", path: "/", icon: "fa-house" },
-    { name: "About", path: "/About", icon: "fa-user" },
-    { name: "Project", path: "/Project", icon: "fa-folder-open" },
-    { name: "Contact", path: "/Contact", icon: "fa-envelope" },
-  ];
-
   const [menuopen, setmenuopen] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
+
+  // Defer the 1.9 MB background video until after the page has painted.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowVideo(true), 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>
@@ -22,14 +28,16 @@ export default function Navbar() {
         <Link to="/" className="flex items-center gap-3">
           <img
             src={mypic}
-            alt="Yaser Profile"
+            alt="Yaser Mortaza"
+            width="40"
+            height="40"
             className="h-10 w-10 rounded-full border-2 border-brown"
           />
 
-          <h1 className="text-xl font-bold text-dark">
+          <p className="text-xl font-bold text-dark">
             Yaser
             <span className="ml-1 text-sm italic text-brown">MORTAZA</span>
-          </h1>
+          </p>
         </Link>
 
         {/* Hamburger Button */}
@@ -37,6 +45,8 @@ export default function Navbar() {
           onClick={() => setmenuopen(!menuopen)}
           className="text-2xl text-brown transition-colors hover:text-dark"
           aria-label={menuopen ? "Close menu" : "Open menu"}
+          aria-expanded={menuopen}
+          aria-controls="primary-navigation"
         >
           <i className={`fa-solid ${menuopen ? "fa-xmark" : "fa-bars"}`}></i>
         </button>
@@ -53,20 +63,26 @@ export default function Navbar() {
           <Link to="/" className="group flex items-center gap-3">
             <img
               src={mypic}
-              alt="Yaser Profile"
+              alt="Yaser Mortaza, front-end developer"
+              width="48"
+              height="48"
               className="h-12 w-12 rounded-full border-2 border-brown object-cover shadow-lg transition-transform duration-300 group-hover:scale-110"
             />
 
-            <h1 className="font-inter text-2xl font-extrabold text-dark">
+            <p className="font-inter text-2xl font-extrabold text-dark">
               Yaser
               <span className="ml-1 font-agrave text-[14px] italic text-brown">
                 MORTAZA
               </span>
-            </h1>
+            </p>
           </Link>
 
           {/* Navigation */}
-          <nav className="mt-7 flex flex-col gap-2 px-2">
+          <nav
+            id="primary-navigation"
+            aria-label="Primary"
+            className="mt-7 flex flex-col gap-2 px-2"
+          >
             {navLinks.map((item) => {
               const isActive = location.pathname === item.path;
 
@@ -75,6 +91,7 @@ export default function Navbar() {
                   key={item.path}
                   to={item.path}
                   onClick={() => setmenuopen(false)}
+                  aria-current={isActive ? "page" : undefined}
                   className={`group flex items-center gap-3 rounded-xl p-3 text-[13px] transition-all duration-300 ${
                     isActive
                       ? "bg-brown text-white shadow-md"
@@ -83,6 +100,7 @@ export default function Navbar() {
                 >
                   <i
                     className={`fa-solid ${item.icon} w-5 text-center text-base transition-transform duration-300 group-hover:scale-110`}
+                    aria-hidden="true"
                   ></i>
 
                   <span className="font-inter font-medium">{item.name}</span>
@@ -99,14 +117,23 @@ export default function Navbar() {
         {/* Video and Social Links - Directly Below Navigation */}
         <div className="mt-3 border-t border-border pt-3">
           <div className="mb-3 hidden overflow-hidden rounded-xl border border-border shadow-lg min-[481px]:block">
-            <video
-              src={portVideo}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="h-20 w-full object-cover md:h-28"
-            />
+            {showVideo ? (
+              <video
+                src={portVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+                className="h-20 w-full object-cover md:h-28"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="h-20 w-full bg-sidebar-hover md:h-28"
+              />
+            )}
           </div>
 
           <p className="mb-2 font-inter text-sm font-semibold tracking-wide text-dark">
@@ -120,7 +147,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center gap-3 text-slate transition-all duration-300 hover:translate-x-2 hover:text-brown"
             >
-              <i className="fa-brands fa-facebook text-lg"></i>
+              <i className="fa-brands fa-facebook text-lg" aria-hidden="true"></i>
               <span className="font-inter text-xs">Facebook</span>
             </a>
 
@@ -130,7 +157,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center gap-3 text-slate transition-all duration-300 hover:translate-x-2 hover:text-brown"
             >
-              <i className="fa-brands fa-github text-lg"></i>
+              <i className="fa-brands fa-github text-lg" aria-hidden="true"></i>
               <span className="font-inter text-xs">GitHub</span>
             </a>
           </div>

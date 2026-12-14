@@ -1,6 +1,11 @@
+import Seo from "../Seo/Seo.jsx";
+import { EMAIL, SITE_URL } from "../../seo/site.js";
+
 export default function Contact() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-canvas px-6 py-16 text-dark md:px-10 lg:px-16">
+      <Seo page="contact" />
+
       {/* Background Effects */}
       <div className="pointer-events-none absolute -left-20 top-20 h-72 w-72 rounded-full bg-white/50 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-20 right-0 h-80 w-80 rounded-full bg-brown/10 blur-[120px]" />
@@ -42,7 +47,7 @@ export default function Contact() {
             <div className="flex flex-col gap-5">
               {/* Email */}
               <a
-                href="mailto:yasermurtaza1383@gmail.com"
+                href={`mailto:${EMAIL}`}
                 className="group flex items-center gap-5 rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brown hover:shadow-lg"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-brown transition-all duration-300 group-hover:bg-brown group-hover:text-white">
@@ -52,7 +57,7 @@ export default function Contact() {
                 <div className="min-w-0">
                   <p className="font-inter text-xs text-slate">Email Me</p>
                   <h3 className="mt-1 break-all font-inter text-sm font-semibold text-dark">
-                    yasermurtaza1383@gmail.com
+                    {EMAIL}
                   </h3>
                 </div>
               </a>
@@ -124,7 +129,29 @@ export default function Contact() {
               </p>
             </div>
 
-            <form className="flex flex-col gap-5">
+            <form
+              action={`https://formsubmit.co/${EMAIL}`}
+              method="POST"
+              className="flex flex-col gap-5"
+            >
+              {/* FormSubmit configuration */}
+              <input
+                type="hidden"
+                name="_subject"
+                value="New message from your portfolio"
+              />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_next" value={`${SITE_URL}/contact`} />
+              {/* Honeypot field for spam protection */}
+              <input
+                type="text"
+                name="_honey"
+                tabIndex="-1"
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               {/* Name */}
               <div className="flex flex-col gap-2">
                 <label
@@ -139,6 +166,7 @@ export default function Contact() {
                   id="name"
                   name="name"
                   placeholder="Enter your name"
+                  autoComplete="name"
                   required
                   className="w-full rounded-xl border border-border bg-canvas px-4 py-3.5 font-inter text-sm text-dark outline-none transition-all placeholder:text-slate/70 focus:border-brown focus:ring-2 focus:ring-brown/10"
                 />
@@ -158,6 +186,8 @@ export default function Contact() {
                   id="email"
                   name="email"
                   placeholder="hello@example.com"
+                  autoComplete="email"
+                  inputMode="email"
                   required
                   className="w-full rounded-xl border border-border bg-canvas px-4 py-3.5 font-inter text-sm text-dark outline-none transition-all placeholder:text-slate/70 focus:border-brown focus:ring-2 focus:ring-brown/10"
                 />

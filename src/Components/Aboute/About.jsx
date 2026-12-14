@@ -1,4 +1,5 @@
-import Aboutpic from "../Assets/Aboutpic.webp";
+import Aboutpic from "../Assets/about-yaser.webp";
+import Seo from "../Seo/Seo.jsx";
 
 // Technical Skills
 const skills = [
@@ -16,6 +17,8 @@ const skills = [
 export default function About() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-canvas text-dark">
+      <Seo page="about" />
+
       {/* Background Decorations */}
       <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-white/50 blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-white/40 blur-[140px]" />
@@ -31,7 +34,7 @@ export default function About() {
             </p>
 
             <h1 className="mb-6 font-agrave text-3xl font-bold leading-tight sm:text-4xl xl:text-5xl">
-              Hi! I'm <span className="text-slate">Mohammad-Yaser</span>
+              Hi! I&apos;m <span className="text-slate">Yaser</span>
               <span className="mt-1 block text-dark">MORTAZA</span>
             </h1>
 
@@ -75,7 +78,11 @@ export default function About() {
             <div className="relative overflow-hidden rounded-[30px] border border-border bg-white p-2 shadow-2xl shadow-dark/10">
               <img
                 src={Aboutpic}
-                alt="Mohammad Yaser MORTAZA"
+                alt="Yaser Mortaza, front-end developer based in Kabul, Afghanistan"
+                width="800"
+                height="1000"
+                loading="lazy"
+                decoding="async"
                 className="h-100 w-full rounded-3xl object-cover object-top sm:h-125"
               />
             </div>
