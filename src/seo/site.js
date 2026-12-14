@@ -1,6 +1,6 @@
 import { projects } from "../data/projects.js";
 
-const FALLBACK_URL = "https://my-portfolio-seven-psi-23.vercel.app";
+const FALLBACK_URL = "https://yaser-mortaza.vercel.app";
 
 // Resolve the public site URL. Vite replaces import.meta.env at build time;
 // the prerender script (Node) reads process.env instead.

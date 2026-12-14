@@ -36,7 +36,7 @@ Old links such as `/Project` or `/Contact` redirect to the new lowercase URLs.
 ## Set your real domain (important)
 
 Canonicals, Open Graph URLs, `sitemap.xml` and `robots.txt` all use the site URL.
-Until you set it, they point to `https://yasermortaza.vercel.app`.
+Until you set it, they point to `https://yaser-mortaza.vercel.app`.
 
 Either:
 
